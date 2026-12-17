@@ -1,0 +1,151 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f1f5f9;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 30px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 3px 12px #0001;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e293b;
+            margin-bottom: 25px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 13px;
+            margin: 10px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 15px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #1d4ed8;
+        }
+
+        #message {
+            margin-top: 15px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Student Registration</h1>
+
+    <form id="studentForm">
+
+        <input type="text" id="name"
+            placeholder="Student Name" required>
+
+        <input type="text" id="roll_number"
+            placeholder="Roll Number" required>
+
+        <input type="email" id="email"
+            placeholder="Email Address" required>
+
+        <input type="text" id="department"
+            placeholder="Department (CSE, IT, etc.)" required>
+
+        <select id="year" required>
+            <option value="">Select Year</option>
+            <option value="1">1st Year</option>
+            <option value="2">2nd Year</option>
+            <option value="3">3rd Year</option>
+            <option value="4">4th Year</option>
+        </select>
+
+        <button type="submit">Register Student</button>
+
+    </form>
+
+    <p id="message"></p>
+
+</div>
+
+<script>
+    document.getElementById("studentForm")
+        .addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        const student = {
+            name: document.getElementById("name").value,
+            roll_number: document.getElementById("roll_number").value,
+            email: document.getElementById("email").value,
+            department: document.getElementById("department").value,
+            year: Number(document.getElementById("year").value)
+        };
+
+        const message = document.getElementById("message");
+
+        try {
+            const response = await fetch("/students", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(student)
+            });
+
+            const result = await response.json();
+
+            if (response.ok) {
+                message.style.color = "green";
+                message.textContent =
+                    "Student registered successfully! ID: " +
+                    result.student_id;
+
+                document.getElementById("studentForm").reset();
+
+            } else {
+                message.style.color = "red";
+                message.textContent = result.detail || "Registration failed";
+            }
+
+        } catch (error) {
+            message.style.color = "red";
+            message.textContent = "Server connection failed!";
+        }
+    });
+</script>
+
+</body>
+</html>

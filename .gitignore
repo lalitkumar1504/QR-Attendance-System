@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+attendance.db
+attendance_report.xlsx
+.DS_Store
