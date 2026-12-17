@@ -80,7 +80,9 @@ Open in your browser:
 ## Project Purpose
 
 This project demonstrates practical skills in Python backend development, database management, QR code generation, attendance automation, and web application development.
+## Dashboard Preview
 
+![QR Attendance Dashboard](dashboard.png)
 ## Author
 
 Lalit Kumar
